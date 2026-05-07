@@ -1,0 +1,4 @@
+storage/
+ollama_data/
+__pycache__/
+.env

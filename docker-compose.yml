@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  # Motor de IA
+  ollama:
+    image: ollama/ollama
+    container_name: ollama
+    volumes:
+      - ./ollama_data:/root/.ollama
+    ports:
+      - "11434:11434"
+    restart: always
+
+  # Interface do Cérebro (RAG)
+  anythingllm:
+    image: mintplexlabs/anythingllm
+    container_name: anythingllm
+    ports:
+      - "3001:3001"
+    volumes:
+      - ./storage:/app/storage
+    environment:
+      - STORAGE_DIR=/app/storage
+    depends_on:
+      - ollama
+    restart: always
